@@ -1,0 +1,3 @@
+[submodule "SRC/engine"]
+	path = SRC/engine
+	url = https://github.com/LikeDotAudio/youtube-editor.git

@@ -1,0 +1,19 @@
+# The worker image's build context is this repository (Docker/docker-compose.yml, `context: ..`).
+# The Dockerfile COPYs only SRC/engine's Python and SRC/worker/; this keeps the rest off the daemon.
+.git
+**/.git
+node_modules
+Documentation
+vendor
+js
+css
+test
+SRC/tests
+SRC/engine/.tts
+SRC/engine/.models
+SRC/engine/logs
+SRC/engine/*.json
+SRC/engine/*.js
+SRC/engine/*.html
+**/__pycache__
+**/*.pyc

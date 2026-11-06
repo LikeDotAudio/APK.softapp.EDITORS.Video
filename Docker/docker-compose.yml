@@ -1,0 +1,91 @@
+# Worker-VIDEO_EDITOR — the video editor's engine answering jobs on the bus.
+#     docker compose -f 'PODS/POD.THIN/Softapps/EDITORS/EDITORS.Video/Docker/docker-compose.yml' up -d --build
+# It lands in the `workers` project, as every POD.workers stack.
+#
+# Publish JSON to APK.audio/System/Protocols/video_editor/outgoing/job:
+#     {"job_id": "<yours>", "op": "episodes"}
+#     {"job_id": "<yours>", "op": "ls", "path": "Products", "offset": 0, "limit": 50}
+# The answer, with the same job_id, on .../video_editor/incoming/result; the ops are in
+# SRC/worker/video_job.py's header — only what a browser cannot do (plans, renders,
+# previews, suggestions). THE MEDIA NEVER TRAVELS: the page reads the user's own folders
+# (File System Access API) and the worker the same folders through the mounts below; it
+# writes what it makes into the project and answers with project paths. It writes nothing
+# to Storage-Portal's file store (it only GETs the voice_synth wav from there, in-network).
+# Its self-description, retained, on .../video_editor/incoming/api.
+#
+# NO PORT. The bus is the only door.
+#
+# THE PROJECT AND THE LIBRARY ARE THE HOST'S, named by two variables (set them in the
+# shell or an .env beside this file, as ABSOLUTE paths):
+#     APK_VIDEO_PROJECT   the project folder (style.json + one folder per episode) — read-write:
+#                         plans, edits and renders land there, as the desktop editor writes them
+#     APK_VIDEO_LIBRARY   the media library (the picture archive) — read-only
+# Unset, each is an empty named volume: the worker comes up and answers `ping` with
+# project: false, and every project op says how to set it (video_editor_project_missing).
+# THE CONTAINER RUNS AS THE CHECKOUT'S OWNER (APK_UID/APK_GID, default 1000), as
+# DATABASE.server.BIM's, so nothing it writes into the project is root-owned.
+
+name: workers
+
+services:
+  video_editor:
+    build:
+      context: ".."
+      dockerfile: "Docker/Dockerfile"
+    image: worker-video-editor:local
+    container_name: Worker-VIDEO_EDITOR
+    restart: unless-stopped
+    user: "${APK_UID:-1000}:${APK_GID:-1000}"
+    labels:
+      audio.apk.purpose: "worker: the video editor's compute (plans, renders, previews, suggestions) on video_editor/outgoing/job, on the project and library it mounts"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    mem_reservation: 64m
+    # The runner's health file and fontconfig's cache: the only writes outside the mounts.
+    tmpfs:
+      - /tmp:size=64m
+    environment:
+      APK_POD: POD.workers
+      MQTT_HOST: ${APK_WORKER_MQTT_HOST:-broker}
+      MQTT_PORT: ${APK_WORKER_MQTT_PORT:-1883}
+      APK_MQTT_USERNAME: ${APK_MQTT_USERNAME:-}
+      APK_MQTT_PASSWORD: ${APK_MQTT_PASSWORD:-}
+      APK_NODE: ${APK_NODE:-}
+      APK_IMAGE_REV: ${APK_IMAGE_REV:-unstamped}
+      # The scratch voice: asked of Worker-VOICE_SYNTH on the same broker (SRC/engine/voice_bus.py),
+      # its wav read from the file store in-network and written into the project.
+      APK_VOICE_BUS: ${APK_WORKER_MQTT_HOST:-broker}
+      APK_FILE_STORE: ${APK_VIDEO_FILE_STORE:-http://Storage-Portal}
+    volumes:
+      - ${APK_VIDEO_PROJECT:-video_editor_project}:/srv/video/project
+      - ${APK_VIDEO_LIBRARY:-video_editor_library}:/srv/video/library:ro
+      - video_editor_state:/srv/video/state
+    networks: [default, bus]
+    healthcheck:
+      test: ["CMD", "apk-plugin-health"]
+      interval: 60s
+      start_interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  # The safe defaults when no host folder is named (see the header), and the engine's own state.
+  video_editor_project:
+    name: workers_video_editor_project
+  video_editor_library:
+    name: workers_video_editor_library
+  video_editor_state:
+    name: workers_video_editor_state
+
+# Every worker stack repeats this block verbatim; `include:` merges top-level
+# sections and an identical declaration is what makes that merge a no-op.
+networks:
+  default:
+    name: workers
+  # Broker-Mosquitto's network (project apk-audio). The broker is protected and
+  # brought up first (DockTor ensure_broker), so this exists before any worker.
+  bus:
+    external: true
+    name: apk-audio_default

@@ -1,0 +1,11 @@
+{
+  "name": "Video Editor",
+  "icon": "🎬",
+  "group": "Design",
+  "description": "Narrated picture documentaries cut on the words of their script: a timeline of shots from a media library, with plans, renders and previews run by Worker-VIDEO_EDITOR over the bus",
+  "entrypoint": "index.html",
+  "requires": {
+    "plugins": ["video_editor"],
+    "services": ["broker", "Storage-Portal"]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "editors-video",
+  "version": "0.1.0",
+  "description": "Video editor: a narrated picture documentary cut on its script's words; plans, renders and previews on Worker-VIDEO_EDITOR over the bus",
+  "scripts": {
+    "test": "node --test test/*.test.mjs && python3 -m unittest discover -s SRC/tests"
+  }
+}

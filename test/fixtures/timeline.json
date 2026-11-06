@@ -1,0 +1,4 @@
+{"title": "Episode 1 - First Light", "fps": 30, "dissolve": 4.0, "duration": 20.5,
+ "events": [{"kind": "card", "title": "First Light", "start": 0, "dur": 7.9, "shot": "MYSHOW/Episode 1 - First Light/video/shots/001-aca1675039442741.mp4"},
+            {"kind": "pic", "caption": "CCBE, 1960", "src": "Products/M460 (1)/a.jpg", "start": 7.9, "dur": 12.6}],
+ "broll": [{"caption": "M460 · M402A", "start": 9, "dur": 8, "shot": "MYSHOW/Episode 1 - First Light/video/shots/b-01.mp4"}]}

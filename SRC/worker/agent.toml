@@ -1,0 +1,23 @@
+# Part of the APK.audio project — http://APK.audio — made by Anthony Kuzub
+# MIT Licence. Free, for everyone, for ever. Full text in LICENSE at the root.
+#
+# WHAT THIS AGENT IS, read by the Python runner at start
+# (`runner.main(..., manifest="agent.toml")` in apk_worker_video_editor.py, read
+# beside config.ini). Docker/Dockerfile copies it into /opt/apk/video/worker/ with config.ini.
+
+[agent]
+name = "video_editor"
+kind = "worker"
+title = "Video editor (plan, render, preview, suggest)"
+status = "live"
+summary = "Answers outgoing/job with incoming/result: what the video editor page cannot do in a browser — plans, renders and previews (ffmpeg, OpenCV, the voice from voice_synth) and picture suggestions — on the project and library folders it mounts, answering with project paths."
+
+[telemetry]
+# GET /status and GET /telemetry on 127.0.0.1:8241 — `running` until the first
+# job is taken, `serving` after. APK_TELEMETRY_PORT moves it; 0 turns it off.
+port = 8241
+
+[config]
+# Every key of config.ini's [video_editor] that code reads: raise and enabled by
+# apk_plugin_runner, the rest by video_job.settings.
+reads = ["raise", "enabled", "max_job_bytes", "max_result_bytes", "runs_active", "runs_kept", "quick_lanes", "job_queue"]

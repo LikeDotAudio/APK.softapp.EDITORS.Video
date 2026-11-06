@@ -1,0 +1,39 @@
+{
+ "beats": {
+  "Cold open": {
+   "text": "In 1967 «a sound idea» — Ünïcode."
+  }
+ },
+ "shots": {
+  "Products/M460 (1)/a.jpg": {
+   "keys": [
+    [
+     0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     1,
+     0.4,
+     0.6,
+     1.3
+    ]
+   ],
+   "hold": 6.5,
+   "transition": "fadeblack"
+  }
+ },
+ "add": [
+  {
+   "beat": "Cold open",
+   "src": "Products/x.jpg"
+  }
+ ],
+ "order": {
+  "Cold open": [
+   "card:A",
+   "Products/x.jpg"
+  ]
+ }
+}
