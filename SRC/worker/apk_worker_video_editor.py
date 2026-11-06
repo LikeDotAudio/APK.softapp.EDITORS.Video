@@ -34,7 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ENGINE = os.environ.get("APK_VIDEO_ENGINE") or os.path.join(HERE, "..", "engine")
 CONFIG_INI = os.path.join(HERE, "config.ini")
 PLUGIN_CRATE = "apk-worker-video-editor"
-PLUGIN_VERSION = "0.1.0"
+PLUGIN_VERSION = "2.0.0"
 
 
 def _load_runner():
