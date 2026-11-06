@@ -13,3 +13,6 @@ How it is built, tested and shipped, and where it lands.
 | Mounts | `APK_VIDEO_PROJECT` (rw) and `APK_VIDEO_LIBRARY` (ro) from the host; the engine's state is the `workers_video_editor_state` volume. | Set by hand in the shell or `Docker/.env`. |
 | Page | The Softapps tree is served by WEB.Frontend-Assets; this page lands at `/APK:Softapps/EDITORS/EDITORS.Video/`. It reads the media from the user's own folders (a Chromium browser saves into them); no file store. | Copy on `up-stack.sh WEB.Frontend-Assets`. |
 | Publish | `git push` to the repo's origin; the engine pushes from its own repo; `.apk.scripts/deploy_all.py` pushes every submodule. | By hand. |
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-05, ROAD-3452, the owner's V2) — on `sdk-v2.0` (contracts 2.0.0); every manifest says 2.0.0; GitHub release `v2.0.0`.
