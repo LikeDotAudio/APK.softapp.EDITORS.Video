@@ -1,6 +1,6 @@
 // Part of the APK.audio project — http://APK.audio — made by Anthony Kuzub
 // MIT Licence. Free, for everyone, for ever. Full text in LICENSE at the root.
-/* editor.js — the episode editor, moved from the engine's "spript editor.html" (SRC/engine) and kept as it behaved.
+/* editor.js — the episode editor, moved from the engine's "script-editor.html" (once "spript editor.html") (SRC/engine) and kept as it behaved.
    What changed: THE MEDIA STAYS ON THIS COMPUTER — the project and the library are the user's own folders, opened with
    the File System Access API (LOCAL, js/localProject.js) and shown by object URLs (MEDIA, js/media.js); Save writes the
    episode's EDL (CMX 3600 with the edit in a versioned comment block, js/edlFile.js) into the project; Open EDL… takes

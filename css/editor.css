@@ -1,6 +1,6 @@
 /* Part of the APK.audio project — http://APK.audio — made by Anthony Kuzub
    MIT Licence. Free, for everyone, for ever. Full text in LICENSE at the root.
-   editor.css — the episode editor's look, moved as it was from the engine's "spript editor.html". */
+   editor.css — the episode editor's look, moved as it was from the engine's "script-editor.html" (once "spript editor.html"). */
 :root{--bg:#f6f4ef;--fg:#1d1c1a;--mut:#6b675f;--card:#fff;--line:#ddd8cc;--acc:#b0412e;--chip:#efe9dc;--track:#ebe6da;--sel:#2f6fb5;--cue:#c98a12;--stage:#000}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151412;--fg:#ece8df;--mut:#a29d92;--card:#1f1d1a;--line:#36332d;--acc:#e0705a;--chip:#2a2722;--track:#1b1a17;--sel:#6aa6ec;--cue:#e3b04b}}
 :root[data-theme="dark"]{--bg:#151412;--fg:#ece8df;--mut:#a29d92;--card:#1f1d1a;--line:#36332d;--acc:#e0705a;--chip:#2a2722;--track:#1b1a17;--sel:#6aa6ec;--cue:#e3b04b}
