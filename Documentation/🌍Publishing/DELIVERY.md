@@ -14,5 +14,15 @@ How it is built, tested and shipped, and where it lands.
 | Page | The Softapps tree is served by WEB.Frontend-Assets; this page lands at `/APK:Softapps/EDITORS/EDITORS.Video/`. It reads the media from the user's own folders (a Chromium browser saves into them); no file store. | Copy on `up-stack.sh WEB.Frontend-Assets`. |
 | Publish | `git push` to the repo's origin; the engine pushes from its own repo; `.apk.scripts/deploy_all.py` pushes every submodule. | By hand. |
 
+## Delivered 2026-11-11 – 2026-11-12
+
+From this repository's own commits (the commit message is the record):
+
+- vendor: apk-contracts web bundle refreshed from contracts/generated/web (report.ts: LogLine + ProblemRecord, System/Problems family) (`d901e7a`)
+- vendor/apk-softapp: re-vendored — every problem card is reported through the SDK (ROAD-3695 step 2) (`4059bec`)
+- vendor: apk-contracts web bundle refreshed from contracts/generated/web (five report codes, ROAD-3695; unit-gate, ROAD-3684) (`e0aa07e`)
+- re-vendor apk-contracts web bundle: contracts 2.4.0 retires APK.audio/Tests/{suite} (ROAD-3729) (`69d2557`)
+- pin sdk-v2.4 (ROAD-3731: contracts 2.4.0 published) (`589216f`)
+
 ## Releases
 - **Released `2.0.0`, tag `v2.0.0`** (2026-11-05, ROAD-3452, the owner's V2) — on `sdk-v2.0` (contracts 2.0.0); every manifest says 2.0.0; GitHub release `v2.0.0`.
