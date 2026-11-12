@@ -70,5 +70,5 @@ npm test          # node --test test/*.test.mjs, then python3 -m unittest discov
 - [Delivery](Documentation/🌍Publishing/DELIVERY.md) — how the worker is built and where it lands.
 
 <!-- wiki:smoke -->
-**Smoke test** — ❌ FAIL 1/3 since 2026-11-05 19:57 EST — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
+**Smoke test** — ✅ PASS 3/3 since 2026-11-12 00:15 EST — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
 <!-- /wiki:smoke -->
