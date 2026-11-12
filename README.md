@@ -27,7 +27,7 @@ port of its own, and without the media ever leaving the computer.
 
 | Path | What |
 |---|---|
-| `index.html`, `css/editor.css`, `js/editor.js` | The editor page (moved from the engine's `spript editor.html`, behaviour kept) |
+| `index.html`, `css/editor.css`, `js/editor.js` | The editor page (moved from the engine's `script-editor.html`, behaviour kept); `js/editor.js` holds the state, loading and clock, then `js/editor-viewer.js`, `editor-timeline.js`, `editor-inspector.js`, `editor-saving.js` and `editor-wiring.js` load in that order |
 | `js/localProject.js` | The project and the library from your own folders (File System Access API, handles kept in IndexedDB) |
 | `js/media.js` | Every file the page shows, by object URL; thumbnails drawn in the browser; `url()` stays synchronous |
 | `js/edlFile.js` | The saved EDL (CMX 3600 + the edit block), the twin of `SRC/engine/edl_file.py` |

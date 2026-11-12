@@ -11,7 +11,7 @@ paths in the project, never file contents. Nothing is uploaded and nothing goes 
 
 | Part | Where | What it does |
 |---|---|---|
-| Page | `index.html`, `js/editor.js`, `css/editor.css` | The timeline editor. Loads `apk-contracts`, `/FrontEnd/shared/apk-bus.js`, `apk-softapp`, then `js/videoBus.js`, `js/edlFile.js`, `js/localProject.js`, `js/media.js`, `js/editor.js` |
+| Page | `index.html`, `js/editor.js` + `js/editor-*.js`, `css/editor.css` | The timeline editor. Loads `apk-contracts`, `/FrontEnd/shared/apk-bus.js`, `apk-softapp`, then `js/videoBus.js`, `js/edlFile.js`, `js/localProject.js`, `js/media.js`, `js/editor.js`, `js/editor-viewer.js`, `js/editor-timeline.js`, `js/editor-inspector.js`, `js/editor-saving.js`, `js/editor-wiring.js` |
 | Folders | `js/localProject.js` | The project (read-write) and the library (read-only) through the File System Access API; handles kept in IndexedDB; reads episodes, the library, history, delta; saves the EDL and `titles.json` |
 | Media | `js/media.js` | `url(path, kind)` synchronous: a placeholder, then the object URL (thumbnails and views drawn in the browser) |
 | EDL | `js/edlFile.js` ↔ `SRC/engine/edl_file.py` | The saved file: CMX 3600 + the edit in a versioned comment block; each side reads what the other writes |
