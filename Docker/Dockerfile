@@ -55,6 +55,9 @@ RUN chmod 755 /usr/local/bin/apk-plugin-health
 COPY ["SRC/engine/paths.py", "SRC/engine/style.py", "SRC/engine/ops.py", "SRC/engine/build_series.py", "SRC/engine/video.py", \
       "SRC/engine/voice_bus.py", "SRC/engine/edl_history.py", "SRC/engine/edl_file.py", "SRC/engine/editor.py", \
       "/opt/apk/video/engine/"]
+# video.py and build_series.py run their stages from these folders (video_parts/, series_parts/) beside them.
+COPY ["SRC/engine/video_parts", "/opt/apk/video/engine/video_parts/"]
+COPY ["SRC/engine/series_parts", "/opt/apk/video/engine/series_parts/"]
 COPY ["SRC/worker/apk_worker_video_editor.py", "SRC/worker/video_job.py", "SRC/worker/config.ini", "SRC/worker/agent.toml", \
       "/opt/apk/video/worker/"]
 # The root is read-only (compose): no .pyc; the project and the library are mounts; what the engine keeps between runs
