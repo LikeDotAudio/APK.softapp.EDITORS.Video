@@ -4,7 +4,7 @@
 
 ## What it cares about
 
-It cares that your pictures stay yours. "THE MEDIA STAYS ON THIS COMPUTER" is written in capitals at the top of the page code (`js/editor.js:5`, `js/localProject.js`).
+It cares that your pictures stay yours. "THE MEDIA STAYS ON THIS COMPUTER" is written in capitals at the top of the page code (`js/editor.js:4`, `js/localProject.js`).
 
 It cares that a fault says what to do. "A fault is a problem card (APKSoftapp.showProblem) with its fix." (`js/editor.js:9`).
 
