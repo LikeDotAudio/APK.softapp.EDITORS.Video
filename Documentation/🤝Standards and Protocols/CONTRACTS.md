@@ -54,6 +54,20 @@ Inputs, outputs, controls and problem codes are declared in `js/editor-wiring.js
 
 `config.ini [video_editor]`: `raise`, `enabled`, `max_job_bytes` 1048576, `max_result_bytes` 1048576, `runs_active` 2, `runs_kept` 64, `quick_lanes` 3, `job_queue` 32 (`SRC/worker/video_job.py:44`). Each number must be above zero. Telemetry: `/status` and `/telemetry` on `127.0.0.1:8241` (`SRC/worker/agent.toml`).
 
+## Worker environment
+
+| Name | Meaning | Kept at |
+|---|---|---|
+| `APK_VIDEO_ENGINE` | engine folder, default `SRC/engine` | `SRC/worker/apk_worker_video_editor.py:34` |
+| `APK_PLUGIN_RUNNER_PATH` | runner library on a bench | `apk_worker_video_editor.py:42` |
+| `APK_VIDEO_PROJECT`, `APK_VIDEO_LIBRARY` | host folders or volumes mounted at `/srv/video/project` and `/srv/video/library` (read only) | `Docker/docker-compose.yml` |
+| `APK_UID`, `APK_GID` | container user, default 1000 | `Docker/docker-compose.yml` |
+| `APK_WORKER_MQTT_HOST`, `APK_WORKER_MQTT_PORT` | give `MQTT_HOST` (default `broker`), `MQTT_PORT` (1883) and `APK_VOICE_BUS` | `Docker/docker-compose.yml` |
+| `APK_VIDEO_FILE_STORE` | gives `APK_FILE_STORE`, default `http://Storage-Portal` | `Docker/docker-compose.yml` |
+| `APK_MQTT_USERNAME`, `APK_MQTT_PASSWORD`, `APK_NODE`, `APK_IMAGE_REV`, `APK_POD` | broker sign-in and runner identity | `Docker/docker-compose.yml` |
+
+The state volume is mounted at `/srv/video/state`.
+
 ## Shared contracts and standards
 
 `apk-contracts` and `apk-softapp` are vendored in `vendor/`. The page also loads `/FrontEnd/shared/apk-bus.js`. CMX 3600 is the interchange format. IFC does not apply: the app saves no model.
