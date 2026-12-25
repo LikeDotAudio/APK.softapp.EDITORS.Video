@@ -34,7 +34,7 @@ The browser keeps the two folders. The next time, it only asks for permission.
 
 ![The Video Editor before you open the folders](../%F0%9F%93%B8Shots/video-editor.png)
 
-The picture shows the page before you open a folder. No worker and no media are connected.
+The picture shows the page before you open a folder. The page has no worker connection and no media.
 
 | Area | Content |
 |---|---|
