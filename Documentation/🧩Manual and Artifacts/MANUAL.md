@@ -87,6 +87,6 @@ CAUTION: Close the editor with the close button to get the save question. Unsave
 ## Limits
 
 - Firefox and Safari open the folders read-only.
-- A job or an answer larger than 1 MiB is refused.
+- The worker refuses a job or an answer larger than 1 MiB.
 - Two previews run at one time.
 - The page does not make a `.ifc` file. It saves no model of a building.
